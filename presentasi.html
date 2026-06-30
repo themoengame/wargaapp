@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WargaKita+ - Solusi Manajemen Warga Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+        .promo-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        /* HEADER */
+        .promo-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2b4c7c 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .promo-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        .promo-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-header .badge-free {
+            background: #10b981;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        /* BODY */
+        .promo-body { padding: 40px; }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .section-title p {
+            color: #64748b;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+
+        /* COMPARISON TABLE */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .comparison-table thead {
+            background: #1e293b;
+            color: white;
+        }
+        .comparison-table th {
+            padding: 16px 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 14px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        .comparison-table tr:hover {
+            background: #f8fafc;
+        }
+        .comparison-table .feature-name {
+            text-align: left;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .comparison-table .icon-check {
+            color: #10b981;
+            font-size: 1.3rem;
+        }
+        .comparison-table .icon-times {
+            color: #ef4444;
+            font-size: 1.3rem;
+        }
+        .comparison-table .icon-warning {
+            color: #f59e0b;
+            font-size: 1.3rem;
+        }
+        .comparison-table .badge-new {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* BENEFIT CARDS */
+        .benefit-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .benefit-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.12);
+        }
+        .benefit-card .icon {
+            font-size: 2.5rem;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .benefit-card .icon.green { background: #dcfce7; color: #10b981; }
+        .benefit-card .icon.purple { background: #ede9fe; color: #8b5cf6; }
+        .benefit-card .icon.orange { background: #fef3c7; color: #f59e0b; }
+        .benefit-card .icon.red { background: #fee2e2; color: #ef4444; }
+        .benefit-card h5 { font-weight: 700; margin-bottom: 8px; }
+        .benefit-card p { color: #64748b; font-size: 0.9rem; margin: 0; }
+
+        /* ROLE SECTION */
+        .role-card-promo {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s;
+            background: white;
+            height: 100%;
+        }
+        .role-card-promo:hover {
+            border-color: #2563eb;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .role-card-promo .role-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 12px;
+        }
+        .role-card-promo .role-icon.rt-ketua { background: #2563eb; }
+        .role-card-promo .role-icon.rt-bendahara { background: #10b981; }
+        .role-card-promo .role-icon.rt-sekretaris { background: #8b5cf6; }
+        .role-card-promo .role-icon.anggota { background: #f59e0b; }
+        .role-card-promo .role-icon.rw-ketua { background: #dc2626; }
+        .role-card-promo .role-icon.rw-bendahara { background: #059669; }
+        .role-card-promo .role-icon.rw-sekretaris { background: #7c3aed; }
+        .role-card-promo h6 { font-weight: 700; margin-bottom: 4px; }
+        .role-card-promo .role-sub { color: #64748b; font-size: 0.8rem; }
+        .role-card-promo .menu-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+        .role-card-promo .menu-list li {
+            padding: 4px 0;
+            font-size: 0.85rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .role-card-promo .menu-list li i {
+            color: #2563eb;
+            width: 16px;
+            font-size: 0.75rem;
+        }
+
+        /* STATS */
+        .stat-big {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-big .number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1;
+        }
+        .stat-big .label {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2b4c7c 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            border-radius: 16px;
+        }
+        .cta-section h2 { font-weight: 700; margin-bottom: 12px; }
+        .cta-section p { opacity: 0.9; max-width: 600px; margin: 0 auto 24px; }
+        .btn-cta {
+            background: white;
+            color: #1e3c72;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 700;
+            border: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .promo-header h1 { font-size: 2rem; }
+            .promo-header { padding: 40px 20px; }
+            .promo-body { padding: 20px; }
+            .comparison-table th, .comparison-table td { padding: 10px 12px; font-size: 0.85rem; }
+            .stat-big .number { font-size: 2rem; }
+            .cta-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="promo-container">
+    <!-- ===== HEADER ===== -->
+    <div class="promo-header">
+        <h1>🏘️ WargaKita+</h1>
+        <p>Solusi Digital Manajemen Warga Multi-RT & RW<br>Terintegrasi, Transparan, dan Efisien</p>
+        <div class="badge-free">
+            <i class="fas fa-rocket"></i> Tingkatkan Efisiensi Pengelolaan Warga
+        </div>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="promo-body">
+
+        <!-- ===== STATISTIK ===== -->
+        <div class="row mb-5">
+            <div class="col-md-3 col-6">
+                <div class="stat-big">
+                    <div class="number">7</div>
+                    <div class="label">Role Pengguna</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-big">
+                    <div class="number">30+</div>
+                    <div class="label">Fitur Lengkap</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-big">
+                    <div class="number">100%</div>
+                    <div class="label">Transparansi Data</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-big">
+                    <div class="number">24/7</div>
+                    <div class="label">Akses Kapan Saja</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PERBANDINGAN ===== -->
+        <div class="section-title">
+            <h2>📊 Mengapa Harus Digital?</h2>
+            <p>Perbandingan antara sistem konvensional (manual) dengan WargaKita+</p>
+        </div>
+
+        <div class="table-responsive mb-5">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; width:30%;">Aspek</th>
+                        <th style="width:35%;">Sistem Konvensional</th>
+                        <th style="width:35%;background:#2563eb;">✅ WargaKita+</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-book me-2"></i> Pencatatan Data</td>
+                        <td>📒 Buku catatan / kertas<br><span class="text-muted small">Mudah rusak, hilang, atau salah tulis</span></td>
+                        <td><i class="fas fa-database icon-check"></i> Database digital<br><span class="badge-new">Aman & Terstruktur</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-search me-2"></i> Pencarian Data</td>
+                        <td>🔍 Manual satu per satu<br><span class="text-muted small">Memakan waktu berjam-jam</span></td>
+                        <td><i class="fas fa-search icon-check"></i> Filter & pencarian instan<br><span class="badge-new">Detik</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-coins me-2"></i> Pengelolaan Iuran</td>
+                        <td>📝 Dicatat manual, rawan selisih<br><span class="text-muted small">Sering terjadi kesalahan hitung</span></td>
+                        <td><i class="fas fa-calculator icon-check"></i> Generate otomatis + verifikasi<br><span class="badge-new">Akurat 100%</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-file-invoice me-2"></i> Laporan Keuangan</td>
+                        <td>📄 Rekap manual, tidak transparan<br><span class="text-muted small">Sulit diaudit</span></td>
+                        <td><i class="fas fa-chart-line icon-check"></i> Laporan real-time & transparan<br><span class="badge-new">Semua warga bisa lihat</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-bullhorn me-2"></i> Pengumuman</td>
+                        <td>📢 Papan pengumuman / selebaran<br><span class="text-muted small">Tidak semua warga terbaca</span></td>
+                        <td><i class="fas fa-bullhorn icon-check"></i> Digital, langsung ke dashboard<br><span class="badge-new">Terbaca semua</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-users me-2"></i> Koordinasi RT-RW</td>
+                        <td>📞 Via telepon / pertemuan<br><span class="text-muted small">Tidak terstruktur</span></td>
+                        <td><i class="fas fa-users icon-check"></i> Dashboard terintegrasi<br><span class="badge-new">Monitoring penuh</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-piggy-bank me-2"></i> Tabungan Warga</td>
+                        <td>📓 Buku tabungan manual<br><span class="text-muted small">Rentan manipulasi</span></td>
+                        <td><i class="fas fa-piggy-bank icon-check"></i> Digital + request/approve<br><span class="badge-new">Aman & Transparan</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-clock me-2"></i> Efisiensi Waktu</td>
+                        <td>⏳ Berhari-hari untuk rekap<br><span class="text-muted small">Pekerjaan berat</span></td>
+                        <td><i class="fas fa-clock icon-check"></i> Menit bahkan detik<br><span class="badge-new">Efisien</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-shield-alt me-2"></i> Keamanan Data</td>
+                        <td>🔓 Rawan hilang dan rusak<br><span class="text-muted small">Tidak ada backup</span></td>
+                        <td><i class="fas fa-shield-alt icon-check"></i> Database terenkripsi + backup<br><span class="badge-new">Aman</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name"><i class="fas fa-print me-2"></i> Cetak Laporan</td>
+                        <td>✍️ Tulis manual<br><span class="text-muted small">Tidak rapi</span></td>
+                        <td><i class="fas fa-print icon-check"></i> Export PDF / Cetak langsung<br><span class="badge-new">Rapi & Profesional</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== KELEBIHAN ===== -->
+        <div class="section-title">
+            <h2>⭐ Keunggulan WargaKita+</h2>
+            <p>Fitur unggulan yang membuat pengelolaan warga lebih mudah</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon"><i class="fas fa-user-shield"></i></div>
+                    <h5>Isolasi Data per RT/RW</h5>
+                    <p>Setiap RT dan RW memiliki data terisolasi. Hanya pengurus yang berwenang yang dapat mengakses data wilayahnya.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon green"><i class="fas fa-eye"></i></div>
+                    <h5>Laporan Keuangan Transparan</h5>
+                    <p>Seluruh warga dapat melihat laporan keuangan RT secara terbuka. Meningkatkan kepercayaan dan akuntabilitas.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon purple"><i class="fas fa-robot"></i></div>
+                    <h5>Generate Tagihan Otomatis</h5>
+                    <p>Tagihan iuran dapat dibuat otomatis untuk semua anggota dalam satu klik. Hemat waktu dan tenaga.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon orange"><i class="fas fa-check-double"></i></div>
+                    <h5>Verifikasi Digital</h5>
+                    <p>Anggota bisa konfirmasi pembayaran secara digital, bendahara verifikasi langsung. Proses cepat dan transparan.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon red"><i class="fas fa-calendar-alt"></i></div>
+                    <h5>Agenda & Pengumuman Digital</h5>
+                    <p>Semua pengumuman dan agenda kegiatan tersimpan digital, mudah diakses kapan saja oleh seluruh warga.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <div class="icon green"><i class="fas fa-piggy-bank"></i></div>
+                    <h5>Tabungan Warga Terintegrasi</h5>
+                    <p>Warga bisa menabung secara digital dengan proses request setor/tarik yang diverifikasi oleh bendahara.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ROLE & FUNGSI ===== -->
+        <div class="section-title">
+            <h2>👥 7 Role dengan Tugas Jelas</h2>
+            <p>Setiap pengguna memiliki akses sesuai dengan tanggung jawabnya masing-masing</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Ketua RT -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rt-ketua"><i class="fas fa-user-tie"></i></div>
+                    <h6>Ketua RT</h6>
+                    <div class="role-sub">Memimpin & mengkoordinasi RT</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard</li>
+                        <li><i class="fas fa-check"></i> Jenis Iuran</li>
+                        <li><i class="fas fa-check"></i> Pengumuman</li>
+                        <li><i class="fas fa-check"></i> Tata Tertib</li>
+                        <li><i class="fas fa-check"></i> Agenda</li>
+                        <li><i class="fas fa-check"></i> Aset RT</li>
+                        <li><i class="fas fa-check"></i> Laporan Keuangan</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Bendahara RT -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rt-bendahara"><i class="fas fa-coins"></i></div>
+                    <h6>Bendahara RT</h6>
+                    <div class="role-sub">Mengelola keuangan & iuran</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard</li>
+                        <li><i class="fas fa-check"></i> Generate Tagihan</li>
+                        <li><i class="fas fa-check"></i> Daftar Tagihan</li>
+                        <li><i class="fas fa-check"></i> Verifikasi Iuran</li>
+                        <li><i class="fas fa-check"></i> Pelunasan Langsung</li>
+                        <li><i class="fas fa-check"></i> Laporan Keuangan</li>
+                        <li><i class="fas fa-check"></i> Verifikasi Tabungan</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Sekretaris RT -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rt-sekretaris"><i class="fas fa-file-alt"></i></div>
+                    <h6>Sekretaris RT</h6>
+                    <div class="role-sub">Mengelola administrasi & data</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard</li>
+                        <li><i class="fas fa-check"></i> Kelola Anggota</li>
+                        <li><i class="fas fa-check"></i> Pengumuman</li>
+                        <li><i class="fas fa-check"></i> Agenda</li>
+                        <li><i class="fas fa-check"></i> Reset Password Anggota</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Anggota -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon anggota"><i class="fas fa-user"></i></div>
+                    <h6>Anggota Warga</h6>
+                    <div class="role-sub">Warga terdaftar di RT</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard</li>
+                        <li><i class="fas fa-check"></i> Tagihan Saya</li>
+                        <li><i class="fas fa-check"></i> Tabungan Saya</li>
+                        <li><i class="fas fa-check"></i> Laporan Keuangan</li>
+                        <li><i class="fas fa-check"></i> Lapor Kejadian</li>
+                        <li><i class="fas fa-check"></i> Pengumuman</li>
+                        <li><i class="fas fa-check"></i> Sewa Aset</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Ketua RW -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rw-ketua"><i class="fas fa-user-tie"></i></div>
+                    <h6>Ketua RW</h6>
+                    <div class="role-sub">Memimpin & koordinasi RW</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard RW</li>
+                        <li><i class="fas fa-check"></i> Jenis Iuran RW</li>
+                        <li><i class="fas fa-check"></i> Pemilik Usaha</li>
+                        <li><i class="fas fa-check"></i> Kelola Pengurus RT</li>
+                        <li><i class="fas fa-check"></i> Pengumuman RW</li>
+                        <li><i class="fas fa-check"></i> Agenda RW</li>
+                        <li><i class="fas fa-check"></i> Laporan Kas RW</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Bendahara RW -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rw-bendahara"><i class="fas fa-coins"></i></div>
+                    <h6>Bendahara RW</h6>
+                    <div class="role-sub">Mengelola keuangan RW</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard RW</li>
+                        <li><i class="fas fa-check"></i> Generate Iuran RW</li>
+                        <li><i class="fas fa-check"></i> Verifikasi Iuran RW</li>
+                        <li><i class="fas fa-check"></i> Kas RW</li>
+                        <li><i class="fas fa-check"></i> Laporan Kas RW</li>
+                        <li><i class="fas fa-check"></i> Laporan Kas RT</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Sekretaris RW -->
+            <div class="col-md-4 col-lg-3">
+                <div class="role-card-promo">
+                    <div class="role-icon rw-sekretaris"><i class="fas fa-file-alt"></i></div>
+                    <h6>Sekretaris RW</h6>
+                    <div class="role-sub">Mengelola administrasi RW</div>
+                    <ul class="menu-list">
+                        <li><i class="fas fa-check"></i> Dashboard RW</li>
+                        <li><i class="fas fa-check"></i> Pemilik Usaha</li>
+                        <li><i class="fas fa-check"></i> Kelola Pengurus RT</li>
+                        <li><i class="fas fa-check"></i> Pengumuman RW</li>
+                        <li><i class="fas fa-check"></i> Agenda RW</li>
+                        <li><i class="fas fa-check"></i> Musyawarah RW</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FITUR UNGGULAN ===== -->
+        <div class="section-title">
+            <h2>🚀 Fitur Unggulan</h2>
+            <p>Fitur-fitur yang membuat WargaKita+ berbeda dari sistem lainnya</p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="benefit-card text-start" style="text-align:left;">
+                    <div class="icon green" style="margin:0 0 12px 0;"><i class="fas fa-chart-line"></i></div>
+                    <h5>📊 Laporan Keuangan Transparan</h5>
+                    <p style="font-size:0.9rem; color:#64748b;">Seluruh pemasukan dan pengeluaran RT tercatat secara digital. Warga bisa melihat laporan keuangan secara real-time. Meningkatkan kepercayaan dan akuntabilitas pengurus.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="benefit-card text-start" style="text-align:left;">
+                    <div class="icon purple" style="margin:0 0 12px 0;"><i class="fas fa-robot"></i></div>
+                    <h5>🤖 Generate Tagihan Otomatis</h5>
+                    <p style="font-size:0.9rem; color:#64748b;">Cukup pilih jenis iuran dan periode, sistem akan membuat tagihan untuk seluruh anggota secara otomatis. Bendahara tidak perlu membuat tagihan satu per satu.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="benefit-card text-start" style="text-align:left;">
+                    <div class="icon orange" style="margin:0 0 12px 0;"><i class="fas fa-check-double"></i></div>
+                    <h5>✅ Verifikasi Pembayaran Digital</h5>
+                    <p style="font-size:0.9rem; color:#64748b;">Anggota dapat mengkonfirmasi pembayaran iuran secara digital. Bendahara menerima notifikasi dan dapat langsung memverifikasi. Proses cepat dan transparan.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="benefit-card text-start" style="text-align:left;">
+                    <div class="icon red" style="margin:0 0 12px 0;"><i class="fas fa-piggy-bank"></i></div>
+                    <h5>🏦 Tabungan Warga Digital</h5>
+                    <p style="font-size:0.9rem; color:#64748b;">Warga dapat menabung secara digital. Request setor/tarik dilakukan melalui sistem dan diverifikasi oleh bendahara. Aman, transparan, dan tercatat rapi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TESTIMONI / KESAKSIAN ===== -->
+        <div class="section-title">
+            <h2>💬 Apa Kata Mereka?</h2>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 bg-light p-4">
+                    <p class="mb-2">"Dulu rekap iuran pakai buku, sering selisih dan ribet. Sekarang dengan WargaKita+, semua otomatis dan akurat. Warga juga bisa lihat langsung laporan keuangannya."</p>
+                    <div class="d-flex align-items-center mt-2">
+                        <i class="fas fa-user-circle fs-2 text-primary me-2"></i>
+                        <div>
+                            <strong>Pak Ahmad</strong><br>
+                            <small class="text-muted">Ketua RT 01</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 bg-light p-4">
+                    <p class="mb-2">"Sebagai bendahara, saya sangat terbantu dengan fitur generate tagihan dan verifikasi digital. Tidak perlu lagi catat manual dan mengejar warga satu per satu."</p>
+                    <div class="d-flex align-items-center mt-2">
+                        <i class="fas fa-user-circle fs-2 text-success me-2"></i>
+                        <div>
+                            <strong>Bu Siti</strong><br>
+                            <small class="text-muted">Bendahara RT 02</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 bg-light p-4">
+                    <p class="mb-2">"Sekarang saya bisa cek tagihan dan tabungan kapan saja dari rumah. Kalau ada kejadian, saya tinggal lapor via aplikasi. Semua jadi lebih mudah dan transparan."</p>
+                    <div class="d-flex align-items-center mt-2">
+                        <i class="fas fa-user-circle fs-2 text-warning me-2"></i>
+                        <div>
+                            <strong>Pak Budi</strong><br>
+                            <small class="text-muted">Anggota RT 03</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CTA ===== -->
+        <div class="cta-section">
+            <h2>🚀 Siap Beralih ke Digital?</h2>
+            <p>Tinggalkan cara konvensional yang rumit. Beralihlah ke WargaKita+ untuk pengelolaan warga yang lebih efisien, transparan, dan terstruktur.</p>
+            <a href="#" class="btn-cta"><i class="fas fa-rocket me-2"></i> Mulai Sekarang</a>
+            <p class="mt-3" style="font-size:0.8rem; opacity:0.7;">
+                <i class="fas fa-phone"></i> Demo & Konsultasi: Hubungi kami
+            </p>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="text-center mt-4 pt-3 border-top">
+            <p class="text-muted small">
+                <i class="fas fa-code"></i> Dibangun dengan PHP Native + MySQL 
+                | <i class="fas fa-users"></i> Multi-RT & RW Terintegrasi
+                | <i class="fas fa-lock"></i> Isolasi Data per RT/RW
+            </p>
+            <p class="text-muted small">© 2026 - WargaKita+ | Solusi Manajemen Warga Digital</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
